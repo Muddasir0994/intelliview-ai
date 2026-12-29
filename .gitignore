@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+dist/
+*.db
+uploads/*
+!uploads/.gitkeep
+logs/
+__pycache__/

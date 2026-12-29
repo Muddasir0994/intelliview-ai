@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: intelliview-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm install && npm run build
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////tmp/intelliview.db
+      - key: UPLOAD_DIR
+        value: /tmp/intelliview-uploads
+      - key: CORS_ORIGINS
+        value: https://intelliview-ai.onrender.com
